@@ -1,22 +1,19 @@
 {
   "bar": {
-    "centerAnchor": "omarchy.clock",
+    "centerAnchor": "voyagen.oma-dots",
     "id": "techmessiah.bar",
     "layout": {
       "center": [
+        {
+          "id": "voyagen.oma-dots"
+        }
+      ],
+      "left": [
         {
           "format": "dddd HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "techmessiah.clock",
           "verticalFormat": "HH\n—\nmm"
-        }
-      ],
-      "left": [
-        {
-          "id": "omarchy.menu"
-        },
-        {
-          "id": "omarchy.workspaces"
         }
       ],
       "right": [
@@ -49,12 +46,14 @@
   "cloneSourceRestores": [
     "techmessiah.notifications",
     "techmessiah.lock",
-    "techmessiah.osd"
+    "techmessiah.osd",
+    "techmessiah.menu"
   ],
   "disabledPlugins": [
     "omarchy.notifications",
     "omarchy.lock",
-    "omarchy.osd"
+    "omarchy.osd",
+    "omarchy.menu"
   ],
   "idle": {
     "lock": 300,
@@ -69,6 +68,12 @@
     },
     {
       "id": "techmessiah.osd"
+    },
+    {
+      "id": "io.github.maajix.spotlight"
+    },
+    {
+      "id": "techmessiah.menu"
     }
   ],
   "version": 1

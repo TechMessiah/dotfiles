@@ -327,21 +327,8 @@ Panel {
     id: button
     anchors.fill: parent
     bar: root.bar
-    iconComponent: Component {
-      Item {
-        Image {
-          anchors.centerIn: parent
-          width: Style.space(11)
-          height: Style.space(11)
-          source: Qt.resolvedUrl("assets/control-center.svg")
-          // Rasterize at physical pixels: the logical size leaves the SVG
-          // soft on a HiDPI display.
-          sourceSize.width: Math.round(width * Screen.devicePixelRatio)
-          sourceSize.height: Math.round(height * Screen.devicePixelRatio)
-          fillMode: Image.PreserveAspectFit
-        }
-      }
-    }
+    text: ""
+    fontFamily: "omarchy"
     tooltipText: "Control Center"
     active: root.opened
     onPressed: function(b) { root.toggle() }
@@ -1106,15 +1093,16 @@ Panel {
     // window borders it is meant to line up with by half a gap.
     readonly property int windowGap: Style.gapsOut * 2
 
-    // Centered on screen. windowGap keeps the clamp on the same inset the
-    // window borders use, so a card too large to centre still lands flush
-    // with them rather than half a gap over.
+    // Pinned to the top-right corner, flush with the window border (windowGap
+    // matches Hyprland's gaps_out inset for tiled windows) and clear of the
+    // bar strip on whichever edge the bar occupies.
     readonly property point cardOrigin: {
       if (!bar) return Qt.point(windowGap, windowGap)
-      var x = (screenW - contentWidth) / 2
-      var y = (screenH - contentHeight) / 2
-      x = Math.max(windowGap, Math.min(x, screenW - contentWidth - windowGap))
-      y = Math.max(windowGap, Math.min(y, screenH - contentHeight - windowGap))
+      var leftInset = barPos === "left" ? (barW + windowGap) : windowGap
+      var rightInset = barPos === "right" ? (barW + windowGap) : windowGap
+      var topInset = barPos === "top" ? (barH + windowGap) : windowGap
+      var x = Math.max(leftInset, screenW - rightInset - contentWidth)
+      var y = topInset
       return Qt.point(Math.round(x), Math.round(y))
     }
 
