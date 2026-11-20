@@ -1,0 +1,13 @@
+#!/bin/bash
+
+# omarchy update runs after packages and migrations. Rebase the island
+# customization, then reload it only if that worked. Failure reporting lives in
+# island-update.
+
+set -uo pipefail
+
+script="$(dirname "$0")/island-update"
+[[ -f $script ]] || exit 0
+
+bash "$script" || exit 0
+omarchy-shell shell rescanPlugins >/dev/null 2>&1 || true

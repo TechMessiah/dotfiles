@@ -1,0 +1,79 @@
+#!/bin/bash
+
+# Fast-forward island main, then rebase the local customization branch onto it.
+# A dirty tree or a rebase conflict stops the update, leaves local checked out,
+# and exits non-zero. Exit 0 means local is on current upstream (or has no
+# customization to rebase).
+
+set -uo pipefail
+
+plugin="${ISLAND_PLUGIN:-$HOME/.config/omarchy/plugins/guilhermerisu.island}"
+branch=local
+keep_backups=5
+
+[[ -d $plugin/.git ]] || exit 0
+
+git_plugin() {
+  git -C "$plugin" "$@"
+}
+
+# Banner in the island when it is reachable, desktop notification otherwise.
+fail() {
+  echo "island-update: $1" >&2
+  omarchy-shell "${plugin##*/}" updateFailed "$1" >/dev/null 2>&1 && exit 1
+  command -v notify-send >/dev/null 2>&1 &&
+    notify-send -a Island -i system-software-update "Island Update" "$1"
+  exit 1
+}
+
+export GIT_TERMINAL_PROMPT=0
+export GIT_SSH_COMMAND="${GIT_SSH_COMMAND:-ssh -oBatchMode=yes}"
+
+if [[ -n $(git_plugin status --porcelain --untracked-files=no) ]]; then
+  fail "Local changes are uncommitted. Commit them on '$branch' before updating."
+fi
+
+current=$(git_plugin symbolic-ref --quiet --short HEAD || true)
+if [[ $current != main && $current != "$branch" ]]; then
+  fail "Checked out ${current:-a detached commit}. Switch to '$branch' before updating."
+fi
+
+if ! git_plugin show-ref --verify --quiet "refs/heads/$branch"; then
+  echo "island-update: no '$branch' branch; nothing to rebase" >&2
+  exit 0
+fi
+
+git_plugin fetch --quiet origin main || fail "Could not fetch upstream."
+
+upstream=$(git_plugin rev-parse FETCH_HEAD)
+main_tip=$(git_plugin rev-parse main)
+
+if [[ $main_tip == "$upstream" ]] && git_plugin merge-base --is-ancestor main "$branch"; then
+  echo "island-update: already up to date"
+  [[ $current == "$branch" ]] || git_plugin switch --quiet "$branch"
+  exit 0
+fi
+
+git_plugin branch "backup/${branch}-$(date +%Y%m%d%H%M%S)" "$branch" >/dev/null 2>&1 || true
+
+if [[ $main_tip != "$upstream" ]]; then
+  git_plugin switch --quiet main || fail "Could not switch to main."
+  if ! git_plugin merge --ff-only FETCH_HEAD >/dev/null 2>&1; then
+    git_plugin switch --quiet "$branch" >/dev/null 2>&1 || true
+    fail "main is not a fast-forward of upstream."
+  fi
+fi
+
+# Plain rebase finds the fork point itself, so a main that already moved in an
+# earlier failed run does not replay upstream commits.
+if ! git_plugin rebase --quiet main "$branch" >/dev/null 2>&1; then
+  git_plugin rebase --abort >/dev/null 2>&1 || true
+  git_plugin switch --quiet "$branch" >/dev/null 2>&1 || true
+  fail "Customization conflicts with upstream. The previous '$branch' branch was left in place."
+fi
+
+# Keep the newest backups only.
+git_plugin for-each-ref --sort=-refname --format='%(refname:short)' "refs/heads/backup/${branch}-*" |
+  tail -n +$((keep_backups + 1)) | while read -r ref; do git_plugin branch -D "$ref" >/dev/null 2>&1; done
+
+echo "island-update: $branch is on $(git_plugin rev-parse --short HEAD)"
