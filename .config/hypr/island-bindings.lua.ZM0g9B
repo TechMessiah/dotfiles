@@ -1,0 +1,16 @@
+-- Island keybindings, written by Island's setup. Change them in Island's
+-- Settings → Keybinds; removing one gives the key back to Omarchy.
+local function island(keys, description, command)
+  hl.unbind(keys)
+  o.bind(keys, description, "omarchy-shell guilhermerisu.island " .. command)
+end
+
+-- format: 2
+-- addons: agents,ask,displays,stats
+island("SUPER + ALT + SPACE", "App Launcher", "apps")
+island("SUPER + K", "Keybindings", "show keybinds")
+island("SUPER + CTRL + E", "Emoji", "show emoji")
+island("SUPER + CTRL + V", "Clipboard", "show clipboard")
+island("SUPER + CTRL + T", "Themes", "themes")
+island("SUPER + CTRL + SPACE", "Wallpapers", "wallpapers")
+island("SUPER + ESCAPE", "Power Menu", "power")

@@ -16,7 +16,7 @@ vim.opt.undofile = true
 vim.opt.sessionoptions = "buffers,curdir,folds,help,tabpages,winsize,winpos,terminal"
 vim.opt.autowrite = true
 
-vim.opt.fillchars = { eob = " ", foldopen = "", foldclose = "", fold = " ", diff = "╱", vert = "╱" }
+vim.opt.fillchars = { eob = " ", foldopen = "", foldclose = "", fold = " ", diff = " ", vert = "│" }
 vim.opt.signcolumn = "yes:1"
 vim.opt.numberwidth = 2
 vim.opt.title = true

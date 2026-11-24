@@ -6,6 +6,7 @@ import Quickshell.Io
 import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 import qs.Ui
+import "../techmessiah.ui"
 import qs.Commons
 import "Model.js" as Model
 
@@ -614,7 +615,7 @@ Panel {
   // volume too, so an unresolved sink there would read and change the virtual
   // tuning sink instead of the speakers.
   Timer {
-    interval: 15000
+    interval: 30000
     running: true
     repeat: true
     triggeredOnStart: true
@@ -1042,6 +1043,7 @@ Panel {
 
       Text {
         text: root.nodeLabel(sinkRow.node)
+        textFormat: Text.PlainText
         color: root.bar.foreground
         font.family: root.bar.fontFamily
         font.pixelSize: Style.font.body
@@ -1101,6 +1103,7 @@ Panel {
 
       Text {
         text: root.nodeLabel(sourceRow.node)
+        textFormat: Text.PlainText
         color: root.bar.foreground
         font.family: root.bar.fontFamily
         font.pixelSize: Style.font.body
@@ -1232,303 +1235,6 @@ Panel {
         root.cursorActive = true
         root.focusSection = "streams"
         root.selectedIndex = streamRow.rowIndex
-      }
-    }
-  }
-
-  // Local variant of qs.Ui's KeyboardPanel: same layer-shell scaffolding,
-  // focus-priming, and outside-click dismissal, but the card always pins to
-  // the top-right screen corner (matching the notification toast position)
-  // instead of anchoring under the triggering bar icon.
-  component TopRightPanel: PanelWindow {
-    id: trpRoot
-
-    required property Item anchorItem
-    required property QtObject bar
-    property var owner: null
-    property int margin: Style.gapsOut
-    property int padding: Style.spacing.popupPadding
-    property int contentWidth: Style.space(280)
-    property int contentHeight: Style.space(200)
-    property var borderSpec: Border.flat(Util.alpha(Color.popups.border, 0.35), 3)
-    property bool centerOnBar: false
-    property bool open: false
-    property int gap: Style.gapsOut
-    property bool popoutSwitching: false
-    property bool popoutSwitchClosing: false
-    property bool focusPrimed: false
-    property Item focusTarget: null
-
-    default property alias contentItem: trpContentHolder.children
-
-    readonly property var coordinatorKey: owner || trpRoot
-    readonly property var anchorWindow: anchorItem ? anchorItem.QsWindow.window : null
-    readonly property string barPos: bar ? bar.position : "top"
-
-    function close() {
-      if (owner && "close" in owner) owner.close()
-      else trpRoot.open = false
-    }
-
-    function beginFocusPrime() {
-      if (open && backingWindowVisible) focusPrimeTimer.restart()
-    }
-
-    screen: anchorWindow ? anchorWindow.screen : null
-    visible: open || card.opacity > 0 || popoutSwitching
-    color: "transparent"
-    exclusionMode: ExclusionMode.Ignore
-
-    WlrLayershell.namespace: "omarchy-keyboard-panel"
-    WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.keyboardFocus: open
-      ? (focusPrimed ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.Exclusive)
-      : WlrKeyboardFocus.None
-
-    onBackingWindowVisibleChanged: beginFocusPrime()
-
-    anchors {
-      top: true
-      bottom: true
-      left: true
-      right: true
-    }
-
-    readonly property real _barStripSize: {
-      if (!bar) return 0
-      var actual = (trpRoot.barPos === "top" || trpRoot.barPos === "bottom") ? trpRoot.barH : trpRoot.barW
-      return Math.max(bar.barSize, actual) + trpRoot.gap
-    }
-    mask: Region {
-      width: trpRoot.screenW
-      height: trpRoot.screenH
-    }
-
-    TransformWatcher {
-      id: trpAnchorWatcher
-      a: anchorWindow ? anchorWindow.contentItem : null
-      b: anchorItem
-    }
-
-    readonly property point anchorScreenPos: {
-      trpAnchorWatcher.transform
-      if (!anchorItem || !anchorWindow) return Qt.point(0, 0)
-      return anchorItem.mapToItem(anchorWindow.contentItem, 0, 0)
-    }
-    readonly property real anchorW: anchorItem ? anchorItem.width : 0
-    readonly property real anchorH: anchorItem ? anchorItem.height : 0
-    readonly property real screenW: screen ? screen.width : 0
-    readonly property real screenH: screen ? screen.height : 0
-    readonly property real availableCardWidth: screenW > 0
-      ? Math.max(120, screenW - ((barPos === "left" || barPos === "right") ? barW + gap + margin : margin * 2))
-      : 0
-    readonly property real availableCardHeight: screenH > 0
-      ? Math.max(120, screenH - ((barPos === "top" || barPos === "bottom") ? barH + gap + margin : margin * 2))
-      : 0
-    readonly property real verticalContentInset: padding * 2 + Border.top(borderSpec) + Border.bottom(borderSpec)
-
-    function fittedContentWidth(width, cap) {
-      var desired = Math.max(1, Number(width) || 1)
-      var maxWidth = trpRoot.availableCardWidth > 0 ? trpRoot.availableCardWidth : desired
-      if (cap !== undefined && Number(cap) > 0) maxWidth = Math.min(maxWidth, Number(cap))
-      return Math.round(Math.min(desired, maxWidth))
-    }
-
-    function fittedContentHeight(implicitHeight, cap) {
-      var desired = Math.max(trpRoot.verticalContentInset, (Number(implicitHeight) || 0) + trpRoot.verticalContentInset)
-      var maxHeight = trpRoot.availableCardHeight > 0 ? trpRoot.availableCardHeight : desired
-      if (cap !== undefined && Number(cap) > 0) maxHeight = Math.min(maxHeight, Number(cap))
-      return Math.round(Math.min(desired, maxHeight))
-    }
-
-    function cappedContentHeight(height) {
-      var desired = Math.max(trpRoot.padding * 2, Number(height) || trpRoot.padding * 2)
-      var maxHeight = trpRoot.availableCardHeight > 0 ? trpRoot.availableCardHeight : desired
-      return Math.round(Math.min(desired, maxHeight))
-    }
-
-    readonly property real barW: anchorWindow ? anchorWindow.width : screenW
-    readonly property real barH: anchorWindow ? anchorWindow.height : 0
-    // Hyprland's own gaps_out, which is what insets tiled windows from the
-    // screen edge. Style.gapsOut is that value halved (Commons/Style.qml
-    // applyGapsOutJson), so a card laid out on `margin` alone overhangs the
-    // window borders it is meant to line up with by half a gap.
-    readonly property int windowGap: Style.gapsOut * 2
-
-    // Centered on screen. windowGap keeps the clamp on the same inset the
-    // window borders use, so a card too large to centre still lands flush
-    // with them rather than half a gap over.
-    readonly property point cardOrigin: {
-      if (!bar) return Qt.point(windowGap, windowGap)
-      var x = (screenW - contentWidth) / 2
-      var y = (screenH - contentHeight) / 2
-      x = Math.max(windowGap, Math.min(x, screenW - contentWidth - windowGap))
-      y = Math.max(windowGap, Math.min(y, screenH - contentHeight - windowGap))
-      return Qt.point(Math.round(x), Math.round(y))
-    }
-
-    onOpenChanged: {
-      if (open) {
-        focusPrimed = false
-        beginFocusPrime()
-        if (focusTarget) Qt.callLater(function() {
-          if (trpRoot.open && trpRoot.focusTarget) trpRoot.focusTarget.forceActiveFocus()
-        })
-      } else {
-        focusPrimeTimer.stop()
-        focusPrimed = false
-      }
-      if (!bar) return
-      if (open) {
-        popoutSwitchClosing = false
-        popoutSwitching = bar.activePopout && bar.activePopout !== coordinatorKey
-        bar.requestPopout(coordinatorKey)
-        if (popoutSwitching) popoutSwitchTimer.restart()
-      } else {
-        popoutSwitchClosing = !!(owner && owner.popoutSwitchClosing)
-        popoutSwitching = false
-        if (bar.activePopout === coordinatorKey) bar.releasePopout(coordinatorKey)
-        if (popoutSwitchClosing) closeSwitchTimer.restart()
-      }
-    }
-
-    Timer {
-      id: focusPrimeTimer
-      interval: 75
-      onTriggered: if (trpRoot.open) trpRoot.focusPrimed = true
-    }
-
-    Timer {
-      id: popoutSwitchTimer
-      interval: 150
-      onTriggered: trpRoot.popoutSwitching = false
-    }
-
-    Timer {
-      id: closeSwitchTimer
-      interval: 1
-      onTriggered: trpRoot.popoutSwitchClosing = false
-    }
-
-    MouseArea {
-      id: trpDismissArea
-      anchors.fill: parent
-      enabled: trpRoot.open
-      acceptedButtons: Qt.AllButtons
-      hoverEnabled: true
-      property bool hoveringBar: false
-      cursorShape: hoveringBar ? Qt.PointingHandCursor : Qt.ArrowCursor
-
-      function inBarRegion(px, py) {
-        if (trpRoot.barPos === "bottom") return py >= trpRoot.screenH - trpRoot._barStripSize
-        if (trpRoot.barPos === "left") return px <= trpRoot._barStripSize
-        if (trpRoot.barPos === "right") return px >= trpRoot.screenW - trpRoot._barStripSize
-        return py <= trpRoot._barStripSize
-      }
-
-      function barPoint(px, py) {
-        if (trpRoot.barPos === "bottom") return Qt.point(px, py - (trpRoot.screenH - trpRoot.barH))
-        if (trpRoot.barPos === "right") return Qt.point(px - (trpRoot.screenW - trpRoot.barW), py)
-        return Qt.point(px, py)
-      }
-
-      function pressTargetAt(px, py) {
-        if (!trpRoot.anchorWindow || !trpRoot.anchorWindow.contentItem || !trpRoot.bar || !trpRoot.bar.clickTargets) return null
-        var p = barPoint(px, py)
-        var targets = trpRoot.bar.clickTargets
-        for (var i = targets.length - 1; i >= 0; i--) {
-          var target = targets[i]
-          if (!target || !target.triggerPress || target.visible === false || target.opacity === 0 || !target.mapToItem) continue
-          if (trpRoot.bar.targetBelongsToWindow && !trpRoot.bar.targetBelongsToWindow(target, trpRoot.anchorWindow)) continue
-          var pos = trpRoot.anchorWindow.itemPosition(target)
-          if (p.x >= pos.x && p.x <= pos.x + target.width && p.y >= pos.y && p.y <= pos.y + target.height) return target
-        }
-        return null
-      }
-
-      function forwardBarClick(px, py, button) {
-        if (button !== Qt.LeftButton && button !== Qt.RightButton && button !== Qt.MiddleButton) return false
-        var target = pressTargetAt(px, py)
-        if (!target) return false
-        target.triggerPress(button)
-        return true
-      }
-
-      onPositionChanged: function(mouse) { hoveringBar = inBarRegion(mouse.x, mouse.y) }
-      onExited: hoveringBar = false
-      onClicked: function(mouse) {
-        if (trpRoot.focusPrimed && inBarRegion(mouse.x, mouse.y) && forwardBarClick(mouse.x, mouse.y, mouse.button)) return
-        trpRoot.close()
-      }
-    }
-
-    Variants {
-      model: trpRoot.open ? Quickshell.screens : []
-
-      delegate: Component {
-        PanelWindow {
-          required property var modelData
-
-          screen: modelData
-          visible: trpRoot.open && !!trpRoot.screen && modelData.name !== trpRoot.screen.name
-          color: "transparent"
-          exclusionMode: ExclusionMode.Ignore
-
-          WlrLayershell.namespace: "omarchy-keyboard-panel-dismiss"
-          WlrLayershell.layer: WlrLayer.Overlay
-          WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
-
-          anchors {
-            top: true
-            bottom: true
-            left: true
-            right: true
-          }
-
-          MouseArea {
-            anchors.fill: parent
-            acceptedButtons: Qt.AllButtons
-            onPressed: trpRoot.close()
-          }
-        }
-      }
-    }
-
-    BorderSurface {
-      id: card
-      x: trpRoot.cardOrigin.x
-      y: trpRoot.cardOrigin.y
-      width: trpRoot.contentWidth
-      height: trpRoot.contentHeight
-      color: Color.popups.background
-      borderSpec: trpRoot.borderSpec
-      padding: trpRoot.padding
-      radius: Style.cornerRadius
-      opacity: trpRoot.open || trpRoot.popoutSwitching ? 1.0 : 0
-
-      Behavior on opacity {
-        enabled: !trpRoot.popoutSwitching && !trpRoot.popoutSwitchClosing
-        NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
-      }
-
-      MouseArea {
-        anchors.fill: parent
-        acceptedButtons: Qt.AllButtons
-      }
-
-      Item {
-        id: trpContentHolder
-        anchors.fill: parent
-        anchors.topMargin: card.contentTopInset
-        anchors.rightMargin: card.contentRightInset
-        anchors.bottomMargin: card.contentBottomInset
-        anchors.leftMargin: card.contentLeftInset
-        opacity: trpRoot.popoutSwitching ? (trpRoot.open ? 1.0 : 0) : 1.0
-
-        Behavior on opacity {
-          enabled: trpRoot.popoutSwitching
-          NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
-        }
       }
     }
   }

@@ -26,6 +26,7 @@ hl.monitor({
 	transform = 0,
 	vrr = 0,
 })
+hl.monitor({ output = "eDP-1", mode = "2560x1440@60.00", position = "0x0", scale = 1.6, bitdepth = 10 })
 
 -- Configure a specific monitor.
 -- hl.monitor({ output = "DP-2", mode = "2560x1440@144", position = "0x0", scale = 1 })

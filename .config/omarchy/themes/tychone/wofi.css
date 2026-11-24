@@ -1,26 +1,28 @@
 @define-color bg #1e2125;
 @define-color fg #abb2bf;
-@define-color gray1 #B4756B;
-@define-color gray2 #897981;
-@define-color gray3 #5c6370;
-@define-color gray4 #C17A6A;
-@define-color gray5 #B48162;
+@define-color deep-indigo #2a3a4a;
+@define-color dark-bamboo #3a5a3a;
+@define-color dark-wood #5a4a3a;
+@define-color deep-moss #424a32;
+@define-color deep-cherry #6a4a5a;
+@define-color aged-washi #827252;
+@define-color deep-slate #2a3242;
 @define-color fg_bright #c8ccd4;
 
 window {
   background-color: @bg;
-  border: 2px solid @gray3;
+  border: 2px solid @deep-indigo;
   border-radius: 10px;
 }
 
 input {
   background-color: @bg;
   color: @fg;
-  border: 1px solid @gray2;
+  border: 1px solid @dark-bamboo;
 }
 
 input:selected {
-  background-color: @gray1;
+  background-color: @deep-cherry;
   color: @fg_bright;
 }
 
@@ -32,7 +34,7 @@ input:selected {
 }
 
 #entry:selected {
-  background-color: @gray1;
+  background-color: @deep-cherry;
   color: @fg_bright;
 }
 
@@ -41,10 +43,10 @@ scrollbar {
 }
 
 scrollbar slider {
-  background-color: @gray2;
+  background-color: @dark-wood;
   border-radius: 5px;
 }
 
 scrollbar slider:hover {
-  background-color: @gray3;
+  background-color: @dark-bamboo;
 }

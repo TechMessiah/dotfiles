@@ -1,2 +1,22 @@
 [font]
 base-size = 12
+
+# Match Spotlight's frosted glass: translucent card, hairline glass edge,
+# dimmed + blurred screen behind (blur comes from the omarchy-menu layer rule).
+[menu]
+background-alpha          = 0.85
+border                    = "menu.text"
+border-alpha              = 0.14
+border-width              = 1
+scrim-alpha               = 0.45
+selected-background-alpha = 0.12
+selected-border-alpha     = 0
+
+# Lock screen input box: border matches the actual Hyprland window borders —
+# the active gradient the theme's hyprland.lua applies to col.active_border —
+# instead of the stale colors.toml-derived [hyprland] active-border token.
+# Covers both the idle (border) and typing (border-active) states;
+# border-error stays red from the theme.
+[lock]
+border        = "rgba(5a7896ee) rgba(62808eee) rgba(688670ee) rgba(709670ee) 90deg"
+border-active = "rgba(5a7896ee) rgba(62808eee) rgba(688670ee) rgba(709670ee) 90deg"

@@ -20,6 +20,7 @@ require("hypr.monitors")
 require("hypr.envs")
 require("hypr.input")
 require("hypr.bindings")
+require("default.hypr.require_optional").module("hypr.island-bindings")
 require("hypr.looknfeel")
 require("hypr.autostart")
 
@@ -32,3 +33,9 @@ require("default.hypr.toggles")
 -- Glassmorphism for the notification toast stack: blur whatever shows
 -- through its translucent rounded cards (techmessiah.notifications).
 hl.layer_rule({ match = { namespace = "^omarchy-notifications$" }, blur = true, ignore_alpha = 0.15 })
+
+-- Frost the whole screen behind Spotlight: ignore_alpha sits below the scrim's 0.25 so the fullscreen scrim blurs too.
+hl.layer_rule({ match = { namespace = "^omarchy-spotlight$" }, blur = true, ignore_alpha = 0.1 })
+
+-- Same frosted look for the Omarchy menus (apps, system): blur the whole screen behind them.
+hl.layer_rule({ match = { namespace = "^omarchy-menu$" }, blur = true, ignore_alpha = 0.1 })
