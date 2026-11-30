@@ -39,14 +39,8 @@ o.bind("SUPER + Y", "Birdseye window overview", "omarchy-shell shell toggle eras
 
 -- The stock toggle tells omarchy.bar to re-read the flag. Island hides from
 -- the same flag but answers on its own target.
-o.rebind("SUPER + SHIFT + SPACE", "Toggle island", "omarchy-toggle bar-off toggle && omarchy-shell -q guilhermerisu.island syncHidden")
-
--- Workspace overview via the hyprexpo plugin (loaded by hypr/autostart.lua).
--- Plugin dispatchers live on hl.plugin.<plugin>.<dispatcher> and fire when
--- called, so they have to be wrapped in a function rather than passed directly.
-o.bind("SUPER + GRAVE", "Workspace overview", function()
-	hl.plugin.hyprexpo.expo("toggle")
-end)
+o.rebind("SUPER + SHIFT + SPACE", "Toggle island",
+  "omarchy-toggle bar-off toggle && omarchy-shell -q guilhermerisu.island syncHidden")
 
 -- Typora on SUPER + SHIFT + W. Not installed right now (quattro's default binds
 -- that key to Omawrite, which also isn't installed). Uncomment both lines after
