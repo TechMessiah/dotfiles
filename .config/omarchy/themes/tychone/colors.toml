@@ -20,3 +20,7 @@ color12 = "#61afef"
 color13 = "#c678dd"
 color14 = "#56b6c2"
 color15 = "#c8ccd4"
+
+# Japanese Zen retro borders: deep indigo to dark bamboo gradient
+hyprland_active_border = "rgba(2a3a4aaa) rgba(3a4552aa) rgba(3a5042aa) rgba(3a5a3aaa) 90deg"
+hyprland_inactive_border = "rgba(2a3242aa)"

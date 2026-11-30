@@ -1,8 +1,8 @@
 @define-color background-color #1e2125;
-@define-color border-color #897981;
+@define-color border-color #2a3a4a;
 @define-color label #abb2bf;
-@define-color image #61afef;
-@define-color progress #98c379;
+@define-color image #3a5a3a;
+@define-color progress #5a4a3a;
 
 window {
   background: rgba(0, 0, 0, 0.85);

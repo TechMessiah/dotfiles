@@ -1,79 +1,102 @@
 {
   "bar": {
-    "centerAnchor": "voyagen.oma-dots",
-    "id": "techmessiah.bar",
+    "background": "opaque",
     "layout": {
       "center": [
         {
-          "id": "voyagen.oma-dots"
-        }
-      ],
-      "left": [
-        {
           "format": "dddd HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
-          "id": "techmessiah.clock",
+          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
         }
       ],
-      "right": [
+      "centerBegin": [
         {
-          "id": "omarchy.keyboard-layout"
-        },
+          "id": "omarchy.indicators"
+        }
+      ],
+      "centerEnd": [
         {
           "id": "omarchy.system-update"
         },
         {
-          "id": "techmessiah.audio"
+          "id": "omarchy.spacer"
         },
         {
-          "id": "techmessiah.network"
-        },
-        {
-          "id": "techmessiah.bluetooth"
-        },
-        {
-          "id": "techmessiah.power"
-        },
-        {
-          "id": "techmessiah.control-center"
+          "id": "omarchy.media"
         }
-      ]
+      ],
+      "left": [
+        {
+          "id": "omarchy.menu"
+        }
+      ],
+      "right": [
+        {
+          "id": "omarchy.tray"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
+        },
+        {
+          "id": "omarchy.agents"
+        },
+        {
+          "id": "omarchy.bluetooth"
+        },
+        {
+          "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.audio"
+        },
+        {
+          "id": "omarchy.monitor"
+        },
+        {
+          "id": "omarchy.power"
+        }
+      ],
+      "tray": []
     },
     "position": "top",
-    "transparent": false
+    "id": "guilhermerisu.island",
+    "output": "eDP-1"
   },
   "cloneSourceRestores": [
-    "techmessiah.notifications",
-    "techmessiah.lock",
-    "techmessiah.osd",
-    "techmessiah.menu"
+    "guilhermerisu.notifications",
+    "techmessiah.lock"
   ],
   "disabledPlugins": [
     "omarchy.notifications",
-    "omarchy.lock",
     "omarchy.osd",
-    "omarchy.menu"
+    "omarchy.lock"
   ],
+  "dock": {
+    "pinned": [
+      "org.gnome.Nautilus",
+      "chromium",
+      "foot",
+      "omacalc",
+      "omawrite",
+      "X",
+      "YouTube"
+    ],
+    "position": "bottom"
+  },
   "idle": {
     "lock": 300,
     "screensaver": 150
   },
   "plugins": [
     {
-      "id": "techmessiah.notifications"
+      "id": "guilhermerisu.notifications"
+    },
+    {
+      "id": "erasmus.birdseye"
     },
     {
       "id": "techmessiah.lock"
-    },
-    {
-      "id": "techmessiah.osd"
-    },
-    {
-      "id": "io.github.maajix.spotlight"
-    },
-    {
-      "id": "techmessiah.menu"
     }
   ],
   "version": 1

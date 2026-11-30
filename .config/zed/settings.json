@@ -10,105 +10,23 @@
   "title_bar": {
     "show_branch_status_icon": false,
   },
-  "vim": {
-    "cursor_shape": {
-      "visual": "hollow",
-      "replace": "block",
-      "insert": "block",
-      "normal": "hollow",
-    },
-    "show_edit_predictions_in_normal_mode": false,
-    "toggle_relative_line_numbers": true,
-  },
-  "global_lsp_settings": {
-    "button": false,
-  },
-  "debugger": {
-    "button": false,
-  },
-  "terminal": {
-    "button": false,
-  },
   "edit_predictions": {
     "provider": "zed",
-  },
-  "diagnostics": {
-    "button": false,
-  },
-  "search": {
-    "button": false,
   },
   "session": {
     "trust_all_worktrees": true,
   },
-  "vim_mode": false,
   "autosave": {
     "after_delay": {
       "milliseconds": 1000,
     },
   },
-  "ssh_connections": [
-    {
-      "host": "ushop.sale",
-      "username": "techmessiah",
-      "args": [],
-      "projects": []
-    },
-    {
-      "host": "carret_prod",
-      "args": [],
-      "projects": [
-        {
-          "paths": [
-            "/home/techmessiah/./"
-          ]
-        }
-      ]
-    },
-    {
-      "host": "187.124.130.235",
-      "username": "diplo",
-      "port": 67,
-      "args": [],
-      "projects": [
-        {
-          "paths": [
-            "/home/diplo"
-          ]
-        }
-      ]
-    },
-    {
-      "host": "carret_staging",
-      "args": [],
-      "projects": [
-        {
-          "paths": [
-            "/home/diplo"
-          ]
-        }
-      ]
-    },
-    {
-      "host": "carret_dev",
-      "args": [],
-      "projects": [
-        {
-          "paths": [
-            "/home/techmessiah"
-          ]
-        }
-      ]
-    }
-  ],
   "restore_on_startup": "launchpad",
   "cli_default_open_behavior": "existing_window",
   "collaboration_panel": {
-    "button": false,
     "dock": "left",
   },
   "git_panel": {
-    "button": false,
     "dock": "left",
   },
   "tabs": {
@@ -122,6 +40,12 @@
   "agent_buffer_font_size": 14.0,
   "agent_ui_font_size": 16.0,
   "agent_servers": {
+    "github-copilot-cli": {
+      "type": "registry"
+    },
+    "claude-acp": {
+      "type": "registry"
+    },
     "factory-droid": {
       "type": "registry",
     },
@@ -178,14 +102,13 @@
     "show_active_file": false,
     "active_language_button": false,
     "cursor_position_button": false,
-    // "experimental.show": false
   },
   "soft_wrap": "editor_width",
   "show_wrap_guides": false,
   "agent": {
     "button": false,
     "flexible": false,
-    "sidebar_side": "left",
+    "sidebar_side": "right",
     "dock": "left",
     "tool_permissions": {
       "tools": {
@@ -234,4 +157,12 @@
   "ui_font_size": 16.0,
   "buffer_font_size": 15,
   "theme": "One Dark Pro",
+  "context_servers": {
+    "penpot": {
+      "source": "custom",
+      "type": "http",
+      "url": "http://localhost:9001/mcp/stream?userToken=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIn0.IVMWC0Bhcpbj8RsOBK5GKWUHXdivcL9XHAreILHKIk_8eqr8ns_PTw.J7OEH0-vIJ9eLt7d.PfPvgqbJFzW75-FbSITpqdvLX0pwHPhaNfytGSLhvt4rAERKf-oaY4bfZLDeqBvdeK6Is7OvU3QtCfoVGOM_SUBQhrjJqVNCwvz5x1TcWY8VNz8AeC3tPDKQ8KVyxQXnASmVLNh0D--vthHWGaqiYwyjqzkz72KT8JkWWFehxpVWb22jwfMkDoKmzGVuiQb7BZ-s1JmgOJQ0.C275i4jdcl0ZOHVzQ1nstA",
+      "headers": {}
+    }
+  },
 }

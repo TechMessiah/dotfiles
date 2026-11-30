@@ -1,31 +1,30 @@
--- Tychone theme borders (Lua port of the pre-quattro hyprland.conf).
+-- Tychone theme borders - Dark Retro Japanese Zen aesthetic
 -- This file wins over the generated template because omarchy-theme-set-templates
 -- only writes hyprland.lua when the theme doesn't already ship one.
 --
--- Each active border is a three-stop gradient that travels in HUE at constant
--- brightness, not from bright to dark. Luminance ramps read as "one lit end,
--- one faint end" and pull the eye; a flat-brightness hue arc reads as a border
--- that shifts color along its run. Alpha is a constant 99 on every stop, which
--- keeps the overall weight near the theme's original flat 88 borders.
+-- Each active border is a four-stop gradient at 90deg in deep traditional Japanese colors:
+-- indigo blues, dark bamboo greens, warm dark woods, muted berry, and natural stones.
+-- Neighbouring stops sit close in hue and brightness so the border drifts gently,
+-- and alpha ee keeps it soft and vintage. Inactive borders use a deep slate blue.
 
-local cyan = { colors = { "rgba(90f1ef99)", "rgba(86c8f299)", "rgba(9fb6f099)" }, angle = 45 } -- default focus / calm apps
-local mint = { colors = { "rgba(7bf1a899)", "rgba(78ead099)", "rgba(86e0f099)" }, angle = 45 } -- terminals
-local blush = { colors = { "rgba(ffd6e099)", "rgba(f2c9f099)", "rgba(d9c9ff99)" }, angle = 45 } -- browsers
-local butter = { colors = { "rgba(ffef9f99)", "rgba(ffd9a399)", "rgba(ffc7b099)" }, angle = 45 } -- editors / fullscreen
-local sage = { colors = { "rgba(c1fba499)", "rgba(a8f0b899)", "rgba(93e8cf99)" }, angle = 45 } -- file managers
-local inactive = "rgba(5c637044)" -- neutral, unfocused stays quiet and flat
+local indigo_bamboo = { colors = { "rgba(5a7896ee)", "rgba(62808eee)", "rgba(688670ee)", "rgba(709670ee)" }, angle = 90 } -- default focus: deep indigo into dark bamboo
+local wood_moss = { colors = { "rgba(a48c6eee)", "rgba(9a946aee)", "rgba(8a9868ee)", "rgba(7e8c64ee)" }, angle = 90 } -- terminals: dark wood into deep moss
+local cherry_washi = { colors = { "rgba(aa8496ee)", "rgba(b09290ee)", "rgba(b69c88ee)", "rgba(bcaa8eee)" }, angle = 90 } -- browsers: deep cherry into aged washi
+local stone_ink = { colors = { "rgba(90909cee)", "rgba(868698ee)", "rgba(7c7c94ee)", "rgba(72728cee)" }, angle = 90 } -- editors: dark stone into sumi ink
+local mist_pine = { colors = { "rgba(98b098ee)", "rgba(8aa28aee)", "rgba(7c967aee)", "rgba(708c66ee)" }, angle = 90 } -- file managers: deep mist into pine
+local inactive = "rgba(2a3242aa)" -- deep slate blue, unfocused stays very quiet and natural
 
 hl.config({
   general = {
     col = {
-      active_border = cyan,
+      active_border = indigo_bamboo,
       inactive_border = inactive,
     },
   },
 
   group = {
     col = {
-      border_active = cyan,
+      border_active = indigo_bamboo,
       border_inactive = inactive,
     },
   },
@@ -34,20 +33,20 @@ hl.config({
 -- Per-app active border colors. The window rule only carries the ACTIVE gradient;
 -- unfocused windows keep the global `inactive` above.
 
--- Terminals - mint into cyan
-o.window("^(kitty|Alacritty|com.mitchellh.ghostty|foot)$", { border_color = mint })
+-- Terminals - dark wood into deep moss
+o.window("^(kitty|Alacritty|com.mitchellh.ghostty|foot)$", { border_color = wood_moss })
 
--- Browsers - blush into rose
-o.window("^(firefox|Chromium|brave-browser|google-chrome|zen|zen-alpha)$", { border_color = blush })
+-- Browsers - deep cherry into aged washi
+o.window("^(firefox|Chromium|brave-browser|google-chrome|zen|zen-alpha)$", { border_color = cherry_washi })
 
--- Editors - butter into blush
-o.window("^(Code|nvim|neovide|zed|Helix)$", { border_color = butter })
+-- Editors - dark stone into sumi ink
+o.window("^(Code|nvim|neovide|zed|Helix)$", { border_color = stone_ink })
 
--- File managers - sage into mint
-o.window("^(nautilus|org.gnome.Nautilus|dolphin)$", { border_color = sage })
+-- File managers - deep mist into pine
+o.window("^(nautilus|org.gnome.Nautilus|dolphin)$", { border_color = mist_pine })
 
--- Media / games - cyan (same as default, low-priority visual)
-o.window("^(Spotify|steam)$", { border_color = cyan })
+-- Media / games - deep indigo bamboo (same as default, low-priority visual)
+o.window("^(Spotify|steam)$", { border_color = indigo_bamboo })
 
--- Uncomment to make every fullscreen window butter regardless of app:
--- o.window({ fullscreen = true }, { border_color = butter })
+-- Uncomment to make every fullscreen window stone_ink regardless of app:
+-- o.window({ fullscreen = true }, { border_color = stone_ink })
