@@ -63,7 +63,11 @@ return {
         end,
       },
     }
-    opts.sections.lualine_z = {}
+    opts.sections.lualine_z = {
+      function()
+        return require("config.prose").status()
+      end,
+    }
 
     return opts
   end,

@@ -1,6 +1,7 @@
 {
   "bar": {
     "background": "opaque",
+    "id": "guilhermerisu.island",
     "layout": {
       "center": [
         {
@@ -29,6 +30,9 @@
       "left": [
         {
           "id": "omarchy.menu"
+        },
+        {
+          "id": "io.github.ayandexyz.hommies"
         }
       ],
       "right": [
@@ -48,6 +52,9 @@
           "id": "omarchy.network"
         },
         {
+          "id": "omarchy.mv7plus"
+        },
+        {
           "id": "omarchy.audio"
         },
         {
@@ -59,9 +66,8 @@
       ],
       "tray": []
     },
-    "position": "top",
-    "id": "guilhermerisu.island",
-    "output": "eDP-1"
+    "output": "eDP-1",
+    "position": "top"
   },
   "cloneSourceRestores": [
     "guilhermerisu.notifications",
@@ -82,7 +88,8 @@
       "X",
       "YouTube"
     ],
-    "position": "bottom"
+    "position": "bottom",
+    "visibility": "off"
   },
   "idle": {
     "lock": 300,
@@ -97,6 +104,9 @@
     },
     {
       "id": "techmessiah.lock"
+    },
+    {
+      "id": "linuxfruitsaladai.omx-lockscreen-lfs"
     }
   ],
   "version": 1

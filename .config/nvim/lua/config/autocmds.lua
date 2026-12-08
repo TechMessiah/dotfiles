@@ -76,6 +76,8 @@ vim.cmd([[
   cnoreabbrev <expr> wq (getcmdtype() == ':' && getcmdline() ==# 'wq') ? 'SmartWq' : 'wq'
 ]])
 
+require("config.prose").setup()
+
 local autosave_timer = nil
 
 vim.api.nvim_create_autocmd("TextChanged", {

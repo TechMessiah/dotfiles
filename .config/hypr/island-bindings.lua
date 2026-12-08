@@ -11,6 +11,7 @@ end
 
 -- format: 2
 -- addons: agents,displays,plugins,stats
+-- volume: off
 island("SUPER + SPACE", "Omarchy Menu", "show menu")
 island("SUPER + ALT + SPACE", "App Launcher", "apps")
 island("SUPER + K", "Keybindings", "show keybinds")

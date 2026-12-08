@@ -2,8 +2,10 @@
 -- 1200-line .ts file, which times out at any sane limit. prettierd keeps a
 -- daemon warm and does the same file in ~1s with byte-identical output.
 -- prettier stays as a fallback for when the daemon isn't running.
+-- markdown is intentionally absent. Prettier reflows prose on save, which
+-- rewrites a manuscript. Code fences in a novel are not worth that.
 local prettier_fts =
-  { "javascript", "typescript", "javascriptreact", "typescriptreact", "html", "css", "json", "markdown" }
+  { "javascript", "typescript", "javascriptreact", "typescriptreact", "html", "css", "json" }
 local prettier = { "prettierd", "prettier", stop_after_first = true }
 
 local formatters_by_ft = {

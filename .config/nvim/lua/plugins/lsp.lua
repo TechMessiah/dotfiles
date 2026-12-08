@@ -53,6 +53,18 @@ return {
     opts = {
       servers = {
         sqls = {},
+        -- Prose only. Harper's own docs keep it off code. Fountain
+        -- sluglines and character names are not English prose, so a
+        -- screenplay stays on Vim spell (`zg`) instead of this server.
+        harper_ls = {
+          filetypes = { "markdown", "text" },
+          settings = {
+            ["harper-ls"] = {
+              dialect = "American",
+              userDictPath = vim.fn.stdpath("config") .. "/spell/harper.txt",
+            },
+          },
+        },
       },
       setup = {
         sqls = function(_, opts)
@@ -69,7 +81,50 @@ return {
     "neovim/nvim-lspconfig",
     opts = function(_, opts)
       opts.diagnostics = opts.diagnostics or {}
-      opts.diagnostics.float = { border = "single" }
+      opts.diagnostics.float = { border = "single", wrap = true, max_width = 80 }
+      -- End-of-line hints are clipped by the writing column. Prose puts the
+      -- full suggestion on the following lines, wrapped to the window.
+      local function prose_buf(bufnr)
+        return require("config.prose").is_prose(vim.bo[bufnr].filetype)
+      end
+      local function wrap(text, width)
+        local lines, line = {}, ""
+        for word in text:gmatch("%S+") do
+          if line == "" then
+            line = word
+          elseif #line + 1 + #word <= width then
+            line = line .. " " .. word
+          else
+            lines[#lines + 1] = line
+            line = word
+          end
+        end
+        if line ~= "" then
+          lines[#lines + 1] = line
+        end
+        return table.concat(lines, "\n")
+      end
+      opts.diagnostics.virtual_text = function(_, bufnr)
+        if prose_buf(bufnr) then
+          return false
+        end
+        return { spacing = 4, source = "if_many", prefix = "\u{25cf}" }
+      end
+      opts.diagnostics.virtual_lines = function(_, bufnr)
+        if not prose_buf(bufnr) then
+          return false
+        end
+        return {
+          format = function(diagnostic)
+            local width = 64
+            local win = vim.fn.bufwinid(bufnr)
+            if win ~= -1 then
+              width = math.max(40, vim.api.nvim_win_get_width(win) - 8)
+            end
+            return wrap(diagnostic.message, width)
+          end,
+        }
+      end
 
       Snacks.util.lsp.on({ name = "vtsls" }, function(buffer, client)
         vim.api.nvim_create_autocmd("BufWritePre", {

@@ -47,3 +47,9 @@ o.rebind("SUPER + SHIFT + SPACE", "Toggle island",
 -- installing typora.
 -- hl.unbind("SUPER + SHIFT + W")
 -- o.bind("SUPER + SHIFT + W", "Typora", { launch = "typora --enable-wayland-ime" })
+
+-- { omarchy = "files" } always opens Folio. Nautilus is the file manager.
+o.rebind("SUPER + SHIFT + F", "File manager", { launch = "nautilus --new-window", focus = "org.gnome.Nautilus" })
+o.rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)",
+  [=[bash -c 'd=$(omarchy-cmd-terminal-cwd); if [[ -n $d ]]; then exec uwsm-app -- nautilus --new-window "$d"; else exec uwsm-app -- nautilus --new-window; fi']=])
+hl.bind("SUPER + A", hl.dsp.exec_cmd("qs -n -c quickapps"), { description = "Quick apps" })

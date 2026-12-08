@@ -30,6 +30,10 @@ require("default.hypr.toggles")
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
 
+-- Package install/remove (and the AUR picker) float as org.omarchy.terminal.
+-- That class is the only one those pickers use, so this leaves other windows' bars.
+o.window("^org\\.omarchy\\.terminal$", { ["hyprbars:no_bar"] = true })
+
 -- Glassmorphism for the notification toast stack: blur whatever shows
 -- through its translucent rounded cards (techmessiah.notifications).
 hl.layer_rule({ match = { namespace = "^omarchy-notifications$" }, blur = true, ignore_alpha = 0.15 })

@@ -1,0 +1,27 @@
+{
+  "Slugline": {
+    "prefix": "slug",
+    "body": ["${1|INT,EXT,INT/EXT,I/E|}. ${2:LOCATION} - ${3|DAY,NIGHT,DAWN,DUSK|}", ""],
+    "description": "Scene heading"
+  },
+  "Action": {
+    "prefix": "act",
+    "body": ["${1:action}"],
+    "description": "Action line"
+  },
+  "Character": {
+    "prefix": "char",
+    "body": ["${1:NAME}", "${2:dialogue}"],
+    "description": "Character cue and dialogue"
+  },
+  "Parenthetical": {
+    "prefix": "paren",
+    "body": ["(${1:beat})"],
+    "description": "Parenthetical"
+  },
+  "Transition": {
+    "prefix": "trans",
+    "body": ["${1|CUT TO:,FADE IN:,FADE OUT.,DISSOLVE TO:|}"],
+    "description": "Transition"
+  }
+}
