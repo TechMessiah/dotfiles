@@ -30,9 +30,6 @@
       "left": [
         {
           "id": "omarchy.menu"
-        },
-        {
-          "id": "io.github.ayandexyz.hommies"
         }
       ],
       "right": [
@@ -104,9 +101,6 @@
     },
     {
       "id": "techmessiah.lock"
-    },
-    {
-      "id": "linuxfruitsaladai.omx-lockscreen-lfs"
     }
   ],
   "version": 1
