@@ -339,7 +339,15 @@
 ## 2026-12-08 — Hommie face replaces the topbar Omarchy logo
 
 - Type: product
-- Status: accepted
+- Status: superseded
 - Decision: The docked Island bar's far-left Omarchy glyph is the animated Hommie face from the Hommies plugin, drawn at the old glyph's size. Mood follows the Hommies service (idle when it is absent), eyes follow the pointer, hover winks, no outfits, click still opens the Omarchy menu. The floating Hommie is hidden (`hideBuddy` in `~/.local/share/hommies/floating.json`); the Hommies bell is kept. `Hommie.qml` and `StatusPalette.qml` are copied into the Island checkout (`components/`, branch `local`) so the logo never depends on the Hommies plugin being enabled.
 - Rules out: A cloned `omarchy.menu` bar widget (the Island, not the Omarchy bar, draws this logo), and a static or outfit-wearing face.
 - Approval: User asked to replace the logo with Hommie, kept every animation, placed in the topbar not floating, and confirmed the grilled plan.
+
+## 2026-12-08 — Restore the topbar Omarchy logo
+
+- Type: product
+- Status: accepted
+- Decision: The docked Island bar's far-left mark is the original Omarchy glyph again. The copied Hommie face is removed. The floating Hommie is shown again.
+- Rules out: Keeping the Hommie face as the logo. Supersedes the Hommie topbar logo decision.
+- Approval: User asked to return the original logo.
