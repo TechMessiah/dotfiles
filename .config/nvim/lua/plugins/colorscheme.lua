@@ -34,27 +34,6 @@ return {
           SnacksExplorerNormal = { bg = "#1e2125" },
           SnacksExplorerBorder = { bg = "#1e2125" },
           SnacksBackdrop = { bg = "#000000" },
-          -- Avante sidebar: no float block or pill headers, just one faint
-          -- separator line. Avante skips groups that are already defined.
-          AvanteSidebarNormal = { fg = "#abb2bf", bg = "none" },
-          AvanteSidebarWinSeparator = { fg = "#3e4451", bg = "none" },
-          AvanteSidebarWinHorizontalSeparator = { fg = "#3e4451", bg = "none" },
-          AvanteSectionSeparator = { fg = "#2c313a", bg = "none" }, -- lines between sidebar sections
-          AvanteTitle = { fg = "#5c6370", bg = "none" },
-          AvanteReversedTitle = { fg = "#5c6370", bg = "none" },
-          AvanteSubtitle = { fg = "#5c6370", bg = "none" },
-          AvanteReversedSubtitle = { fg = "#5c6370", bg = "none" },
-          AvanteThirdTitle = { fg = "#5c6370", bg = "none" },
-          AvanteReversedThirdTitle = { fg = "#5c6370", bg = "none" },
-          -- Avante state pills (generating, thinking, ...): avante's own
-          -- colors, moved from the background onto the text.
-          AvanteStateSpinnerGenerating = { fg = "#ab9df2", bg = "none" },
-          AvanteStateSpinnerToolCalling = { fg = "#56b6c2", bg = "none" },
-          AvanteStateSpinnerFailed = { fg = "#e06c75", bg = "none" },
-          AvanteStateSpinnerSucceeded = { fg = "#98c379", bg = "none" },
-          AvanteStateSpinnerSearching = { fg = "#c678dd", bg = "none" },
-          AvanteStateSpinnerThinking = { fg = "#c678dd", bg = "none" },
-          AvanteStateSpinnerCompacting = { fg = "#c678dd", bg = "none" },
         },
       })
       -- `onedark.load()` is itself `:colorscheme onedark`, so calling both

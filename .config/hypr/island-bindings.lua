@@ -10,14 +10,15 @@ local function plugin(keys, description, id)
 end
 
 -- format: 2
--- addons: agents,ask,displays,plugins,stats
-island("SUPER + ALT + SPACE", "Omarchy Menu", "show menu")
-island("SUPER + SPACE", "App Launcher", "apps")
+-- addons: agents,displays,plugins,stats
+-- volume: off
+island("SUPER + SPACE", "Omarchy Menu", "show menu")
+island("SUPER + ALT + SPACE", "App Launcher", "apps")
 island("SUPER + K", "Keybindings", "show keybinds")
 island("SUPER + E", "Emoji", "show emoji")
 island("SUPER + CTRL + SPACE", "Wallpapers", "wallpapers")
 island("SUPER + ESCAPE", "Power Menu", "power")
-plugin("SUPER + Y", "Workspaces (JAP)", "io.github.tyrichards.workspaces-jap")
+island("SUPER + ALT + P", "Plugins", "show plugins")
 plugin("SUPER + GRAVE", "Birdseye", "erasmus.birdseye")
 
 -- While Settings records a shortcut, the island switches to this submap so

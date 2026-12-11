@@ -62,15 +62,6 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "wind" }
 -- hypr/autostart.lua; these keywords are accepted even before that happens.
 hl.config({
   plugin = {
-    hyprexpo = {
-      columns = 3,
-      gaps_in = 10,
-      gaps_out = 10,
-      label_enable = 1,
-      bg_col = "rgba(00000080)",
-      workspace_method = "center current",
-    },
-
     -- NOTE the underscore: the plugin repo is named dynamic-cursors, but the
     -- Lua parser namespaces it as dynamic_cursors. The hyphenated spelling is
     -- rejected as an unknown config key in every form.
